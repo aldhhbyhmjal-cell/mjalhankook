@@ -868,8 +868,12 @@
               <i class="fa-solid fa-address-card text-hankook-orange"></i>
               <span>حفظ جهة الاتصال (.vcf)</span>
             </button>
-            <button onclick="saveSiteShortcut()" class="bg-hankook-orange text-white hover:bg-white hover:text-hankook-black font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-hankook-orange transition inline-flex items-center gap-2 cursor-pointer">
-              <i class="fa-solid fa-bookmark"></i>
+            <a href="https://www.google.com/maps/search/?api=1&query_place_id=ChIJW2tk0QEfzD8R7V1bVz4UZ3Y&query=%D9%85%D8%AC%D8%A7%D9%84%20%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9%20%D9%84%D9%84%D8%A5%D8%B7%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%87%D9%86%D9%83%D9%88%D9%83" target="_blank" rel="noopener noreferrer" class="bg-hankook-orange text-white hover:bg-white hover:text-hankook-black font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-hankook-orange transition inline-flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>احفظ موقعنا على خريطة جوجل</span>
+            </a>
+            <button onclick="saveSiteShortcut()" class="bg-white/10 text-white hover:bg-hankook-orange font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-white/40 transition inline-flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-bookmark text-hankook-orange"></i>
               <span>حفظ الموقع للرجوع لاحقًا</span>
             </button>
           </div>
@@ -1318,8 +1322,6 @@
     function saveSiteShortcut() {
       const title = "شركة مجال الذهبية التجارية للإطارات هنكوك - فرع الخفجي";
       const url = window.location.href;
-
-      // Desktop browsers: native bookmark dialog
       if (window.external && window.external.AddFavorite) {
         window.external.AddFavorite(url, title);
         showToast("تمت إضافة الموقع إلى المفضلة");
@@ -1339,12 +1341,10 @@
       } else {
         showToast("للحفظ اضغط Ctrl + D ثم Enter");
       }
-      // Also copy the page link so it can be pasted anywhere later
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).catch(function () {});
       }
     }
-
 
     // Toast notification helper
     function showToast(text) {
