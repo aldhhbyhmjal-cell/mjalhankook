@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>شركة مجال الذهبية التجارية للإطارات هنكوك - الخفجي | محطة القرني - فرع هنكوك</title>
   <meta name="description" content="شركة مجال الذهبية التجارية للإطارات هنكوك - الخفجي، محطة القرني. عروض آخر العام على الإطارات (تواير) طقم 4 إطارات إنتاج 2026 شامل التركيب والترصيص وبلف الهواء مجاناً وفحص حساسات TPMS." />
+  <meta name="theme-color" content="#202226" />
+  <link rel="icon" type="image/png" href="favicon.png" />
   <!-- Google Fonts: Cairo & Tajawal -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,18 +24,18 @@
           },
           colors: {
             hankook: {
-              orange: '#F26522',
-              orangeHover: '#D95314',
-              black: '#111111',
-              silver: '#E5E7EB',
-              offwhite: '#FAF9F6',
-              light: '#F4F4F2',
+              orange: '#E85D04',
+              orangeHover: '#C44E03',
+              black: '#202226',
+              silver: '#E2E8F0',
+              offwhite: '#F6F7F9',
+              light: '#EEF2F6',
             }
           },
           boxShadow: {
-            'crisp': '4px 4px 0px #111111',
-            'crisp-sm': '2px 2px 0px #111111',
-            'crisp-orange': '4px 4px 0px #F26522',
+            'crisp': '0 1px 3px rgba(32,34,38,0.06), 0 12px 32px rgba(32,34,38,0.08)',
+            'crisp-sm': '0 1px 3px rgba(32,34,38,0.08)',
+            'crisp-orange': '0 16px 40px rgba(32,34,38,0.20)',
           }
         }
       }
@@ -45,56 +47,60 @@
     }
     body {
       font-family: 'Cairo', 'Tajawal', sans-serif;
-      background-color: #FAF9F6;
-      color: #111111;
+      background-color: #F6F7F9;
+      color: #202226;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    /* Subtle luxury grid & tire tread pattern */
+    ::selection {
+      background: #202226;
+      color: #FFFFFF;
+    }
+    /* Calm corporate background: clean white-to-slate gradient */
     .luxury-pattern {
-      background-color: #FAF9F6;
-      background-image:
-        radial-gradient(rgba(17, 17, 17, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(242, 101, 34, 0.03), transparent 320px);
-      background-size: 24px 24px, 100% 100%;
+      background-color: #F6F7F9;
+      background-image: linear-gradient(to bottom, #FFFFFF 0%, #F6F7F9 340px);
     }
     .crisp-card {
       background: #FFFFFF;
-      border: 2px solid #111111;
-      box-shadow: 4px 4px 0px #111111;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 1px 3px rgba(11, 31, 58, 0.06), 0 8px 24px rgba(11, 31, 58, 0.05);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .crisp-card:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0px #F26522;
-      border-color: #111111;
+      transform: translateY(-3px);
+      box-shadow: 0 4px 8px rgba(11, 31, 58, 0.06), 0 16px 36px rgba(11, 31, 58, 0.12);
+      border-color: #CBD5E1;
     }
     .btn-primary {
-      background: #F26522;
+      background: #E85D04;
       color: #FFFFFF;
-      border: 2px solid #111111;
-      box-shadow: 3px 3px 0px #111111;
-      transition: all 0.15s ease;
+      border: 1px solid #E85D04;
+      box-shadow: 0 6px 16px rgba(232, 93, 4, 0.28);
+      transition: all 0.18s ease;
     }
     .btn-primary:hover {
-      background: #D95314;
-      transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0px #111111;
+      background: #C44E03;
+      border-color: #C44E03;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(232, 93, 4, 0.32);
     }
     .btn-primary:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px #111111;
+      transform: translateY(0);
+      box-shadow: 0 3px 8px rgba(232, 93, 4, 0.28);
     }
     .btn-dark {
-      background: #111111;
+      background: #202226;
       color: #FFFFFF;
-      border: 2px solid #111111;
-      box-shadow: 3px 3px 0px #F26522;
-      transition: all 0.15s ease;
+      border: 1px solid #202226;
+      box-shadow: 0 6px 16px rgba(11, 31, 58, 0.25);
+      transition: all 0.18s ease;
     }
     .btn-dark:hover {
-      background: #242424;
-      transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0px #F26522;
+      background: #33373E;
+      border-color: #33373E;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(11, 31, 58, 0.30);
     }
     .price-strike {
       position: relative;
@@ -106,25 +112,26 @@
       left: -4px;
       right: -4px;
       top: 50%;
-      height: 3px;
+      height: 2px;
       background-color: #DC2626;
       transform: rotate(-7deg);
       border-radius: 2px;
     }
-    /* Custom scrollbar */
+    /* Refined scrollbar */
     ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+      width: 10px;
+      height: 10px;
     }
     ::-webkit-scrollbar-track {
-      background: #FAF9F6;
+      background: #EEF2F6;
     }
     ::-webkit-scrollbar-thumb {
-      background: #111111;
+      background: #94A3B8;
       border-radius: 99px;
+      border: 2px solid #EEF2F6;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #F26522;
+      background: #202226;
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -146,6 +153,10 @@
       background: #22C55E;
       animation: pulse-ring 1.8s infinite;
     }
+    input:focus-visible, select:focus-visible, a:focus-visible, button:focus-visible {
+      outline: 2px solid rgba(232, 93, 4, 0.55);
+      outline-offset: 2px;
+    }
   </style>
 </head>
 <body class="luxury-pattern min-h-screen flex flex-col">
@@ -153,7 +164,7 @@
   <!-- =====================================================================
        1. TOP STATUS BAR
        ===================================================================== -->
-  <div class="bg-hankook-black text-white border-b-2 border-hankook-orange text-[11px] sm:text-xs font-bold">
+  <div class="bg-hankook-black text-white border-b border-hankook-orange/40 text-[11px] sm:text-xs font-bold">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-center lg:justify-between gap-2 text-center">
       <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
         <span class="inline-flex items-center gap-1.5 text-emerald-400 font-extrabold">
@@ -180,32 +191,17 @@
   <!-- =====================================================================
        2. STICKY HEADER / NAVBAR
        ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-hankook-black shadow-sm">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-[0_1px_12px_rgba(32,34,38,0.06)]">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-3">
-      <!-- Custom SVG MJ / HANKOOK Logo -->
-      <a href="#home" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-        <div class="w-14 h-10 sm:w-16 sm:h-11 flex items-center justify-center bg-hankook-offwhite border-2 border-hankook-black rounded-xl shadow-crisp-sm group-hover:border-hankook-orange transition">
-          <svg viewBox="0 0 120 60" class="w-12 h-8" xmlns="http://www.w3.org/2000/svg" aria-label="MJ Logo">
-            <!-- Left Wing -->
-            <path d="M5 18 H34 L30 24 H9 Z" fill="#111111"/>
-            <path d="M12 27 H33 L30 33 H16 Z" fill="#111111"/>
-            <path d="M19 36 H34 L32 41 H23 Z" fill="#111111"/>
-            <!-- Right Wing -->
-            <path d="M115 18 H86 L90 24 H111 Z" fill="#111111"/>
-            <path d="M108 27 H87 L90 33 H104 Z" fill="#111111"/>
-            <path d="M101 36 H86 L88 41 H97 Z" fill="#111111"/>
-            <!-- Center Circle -->
-            <circle cx="60" cy="30" r="24" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
-            <!-- MJ Monogram -->
-            <text x="60" y="38" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-weight="900" font-size="25" fill="#F26522" letter-spacing="-1">MJ</text>
-          </svg>
-        </div>
-        <div class="leading-tight">
-          <div class="text-sm sm:text-base font-black text-hankook-black">
-            مجال الذهبية التجارية
+      <!-- Official logo (logo-icon.png) -->
+      <a href="#home" class="flex items-center gap-3 group shrink-0" aria-label="شركة مجال الذهبية التجارية - فرع هنكوك الخفجي">
+        <img src="logo-icon.png" alt="شعار شركة مجال الذهبية التجارية" class="h-10 sm:h-12 w-auto shrink-0 transition duration-200 group-hover:-translate-y-px" />
+        <div class="leading-tight hidden sm:block">
+          <div class="text-[15px] lg:text-lg font-black text-hankook-black tracking-tight">
+            شركة مجال الذهبية التجارية
           </div>
-          <div class="text-[10px] sm:text-[11px] font-bold text-hankook-orange">
-            واجهة هنكوك و15 ماركة عالمية
+          <div class="text-[10px] lg:text-[11px] font-bold text-stone-500">
+            إطارات، زيوت، وخدمات السيارات • فرع هنكوك — الخفجي
           </div>
         </div>
       </a>
@@ -232,16 +228,16 @@
           <span class="sm:hidden">واتساب</span>
         </a>
         <!-- Mobile Menu Toggle -->
-        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="xl:hidden w-10 h-10 rounded-xl border-2 border-hankook-black bg-white flex items-center justify-center text-hankook-black shadow-crisp-sm" aria-label="القائمة">
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="xl:hidden w-10 h-10 rounded-xl border border-slate-200 bg-white flex items-center justify-center text-hankook-black shadow-crisp-sm" aria-label="القائمة">
           <i class="fa-solid fa-bars text-lg"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobileMenu" class="hidden xl:hidden bg-white border-t-2 border-hankook-black px-4 py-3 space-y-1.5">
+    <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1.5">
       <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg font-bold hover:bg-hankook-offwhite">الرئيسية</a>
-      <a href="#year-end-offers" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg font-extrabold bg-hankook-orange/10 text-hankook-orange">عروض آخر العام (12 مقاس) 🔥</a>
+      <a href="#year-end-offers" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg font-extrabold bg-hankook-orange/10 text-hankook-orange">عروض آخر العام (12 مقاس)</a>
       <a href="#brands" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg font-bold hover:bg-hankook-offwhite">شعارات الماركات (15)</a>
       <a href="#calculator" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg font-bold hover:bg-hankook-offwhite">حاسبة التسعيرة</a>
       <a href="#services" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg font-bold hover:bg-hankook-offwhite">خدمات الفرع</a>
@@ -257,7 +253,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <!-- Hero Text -->
         <div class="lg:col-span-7 text-right">
-          <div class="inline-flex items-center gap-2 bg-white border-2 border-hankook-black px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold shadow-crisp-sm mb-4">
+          <div class="inline-flex items-center gap-2 bg-white border border-slate-200 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold shadow-crisp-sm mb-4">
             <span class="w-2.5 h-2.5 rounded-full bg-hankook-orange"></span>
             <span>الواجهة الرسمية لإطارات هنكوك — محطة القرني - الخفجي</span>
           </div>
@@ -274,7 +270,7 @@
 
           <div class="flex flex-wrap items-center gap-3 mb-7">
             <a href="#year-end-offers" class="btn-primary px-6 py-3.5 rounded-2xl text-sm sm:text-base font-black inline-flex items-center gap-2">
-              <i class="fa-solid fa-fire"></i>
+              <i class="fa-solid fa-tag"></i>
               <span>عروض آخر العام (12 مقاس)</span>
             </a>
             <a href="#calculator" class="btn-dark px-6 py-3.5 rounded-2xl text-sm sm:text-base font-black inline-flex items-center gap-2">
@@ -285,19 +281,19 @@
 
           <!-- Quick Trust Badges -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div class="bg-white border-2 border-hankook-black rounded-xl p-2.5 text-center shadow-crisp-sm">
+            <div class="bg-white border border-slate-200 rounded-xl p-2.5 text-center shadow-crisp-sm">
               <div class="text-lg sm:text-xl font-black text-hankook-orange">24/7</div>
               <div class="text-[11px] font-bold text-stone-700">خدمة متواصلة</div>
             </div>
-            <div class="bg-white border-2 border-hankook-black rounded-xl p-2.5 text-center shadow-crisp-sm">
+            <div class="bg-white border border-slate-200 rounded-xl p-2.5 text-center shadow-crisp-sm">
               <div class="text-lg sm:text-xl font-black text-hankook-black">15+</div>
               <div class="text-[11px] font-bold text-stone-700">ماركة عالمية</div>
             </div>
-            <div class="bg-white border-2 border-hankook-black rounded-xl p-2.5 text-center shadow-crisp-sm">
+            <div class="bg-white border border-slate-200 rounded-xl p-2.5 text-center shadow-crisp-sm">
               <div class="text-lg sm:text-xl font-black text-emerald-600">2026</div>
               <div class="text-[11px] font-bold text-stone-700">إنتاج حديث</div>
             </div>
-            <div class="bg-white border-2 border-hankook-black rounded-xl p-2.5 text-center shadow-crisp-sm">
+            <div class="bg-white border border-slate-200 rounded-xl p-2.5 text-center shadow-crisp-sm">
               <div class="text-lg sm:text-xl font-black text-hankook-orange">مجاناً</div>
               <div class="text-[11px] font-bold text-stone-700">فحص TPMS</div>
             </div>
@@ -307,31 +303,17 @@
         <!-- Hero Visual Card -->
         <div class="lg:col-span-5">
           <div class="crisp-card rounded-3xl p-5 sm:p-6 bg-white relative overflow-hidden">
-            <div class="absolute top-0 left-0 bg-hankook-orange text-white text-xs font-black px-4 py-1.5 rounded-br-2xl border-b-2 border-r-2 border-hankook-black">
+            <div class="absolute top-0 left-0 bg-hankook-black text-white text-[11px] sm:text-xs font-bold px-4 py-1.5 rounded-br-xl">
               ساري حتى 15 يناير 2027
             </div>
 
             <div class="mt-6 flex flex-col items-center text-center">
-              <!-- Stylized Tire & Rim Vector Illustration -->
-              <div class="w-40 h-40 sm:w-48 sm:h-48 relative mb-4">
-                <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="100" cy="100" r="92" fill="#1A1A1A" stroke="#111111" stroke-width="6"/>
-                  <circle cx="100" cy="100" r="78" fill="none" stroke="#333333" stroke-width="6" stroke-dasharray="10 6"/>
-                  <circle cx="100" cy="100" r="64" fill="#E5E7EB" stroke="#111111" stroke-width="5"/>
-                  <circle cx="100" cy="100" r="54" fill="#F8FAFC" stroke="#9CA3AF" stroke-width="2"/>
-                  <!-- Spokes -->
-                  <g stroke="#111111" stroke-width="7" stroke-linecap="round">
-                    <line x1="100" y1="48" x2="100" y2="152"/>
-                    <line x1="48" y1="100" x2="152" y2="100"/>
-                    <line x1="63" y1="63" x2="137" y2="137"/>
-                    <line x1="137" y1="63" x2="63" y2="137"/>
-                  </g>
-                  <circle cx="100" cy="100" r="20" fill="#111111" stroke="#F26522" stroke-width="4"/>
-                  <text x="100" y="106" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-weight="900" font-size="14" fill="#F26522">MJ</text>
-                </svg>
+              <!-- Official full logo -->
+              <div class="w-full max-w-[320px] sm:max-w-[360px] mb-4 px-2">
+                <img src="logo.png" alt="شركة مجال الذهبية التجارية - إطارات، زيوت، وخدمات السيارات" class="w-full h-auto" />
               </div>
 
-              <div class="w-full bg-hankook-offwhite border-2 border-hankook-black rounded-2xl p-4 text-right">
+              <div class="w-full bg-white border border-slate-300 rounded-2xl p-4 text-right">
                 <div class="flex items-center justify-between mb-2">
                   <span class="text-xs font-extrabold bg-hankook-black text-white px-2.5 py-1 rounded-lg">عرض الموسم</span>
                   <span class="text-xs font-black text-hankook-orange">تبدأ الأطقم من</span>
@@ -363,18 +345,18 @@
   <!-- =====================================================================
        4. PROMINENT NEW SECTION: YEAR-END OFFERS (12 EXACT SIZES)
        ===================================================================== -->
-  <section id="year-end-offers" class="py-12 sm:py-16 bg-white border-y-2 border-hankook-black relative">
+  <section id="year-end-offers" class="py-12 sm:py-16 bg-white border-y border-slate-200 relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <!-- Section Header -->
       <div class="text-center max-w-4xl mx-auto mb-8">
-        <div class="inline-flex items-center gap-2 bg-hankook-orange text-white border-2 border-hankook-black px-4 py-1.5 rounded-full text-xs sm:text-sm font-black shadow-crisp-sm mb-3">
+        <div class="inline-flex items-center gap-2 bg-hankook-orange text-white border border-slate-200 px-4 py-1.5 rounded-full text-xs sm:text-sm font-black shadow-crisp-sm mb-3">
           <i class="fa-solid fa-tags"></i>
           <span>أقوى خصومات الموسم • إنتاج 2026</span>
         </div>
         <h2 class="text-2xl sm:text-4xl font-black text-hankook-black leading-snug">
           عروض آخر العام (طقم 4 إطارات / تواير) • إنتاج 2026
         </h2>
-        <p class="mt-3 text-xs sm:text-base font-bold text-stone-700 bg-hankook-offwhite border-2 border-hankook-black rounded-2xl p-3.5 shadow-crisp-sm leading-relaxed">
+        <p class="mt-3 text-xs sm:text-base font-bold text-stone-700 bg-white border border-slate-300 rounded-2xl p-3.5 shadow-crisp-sm leading-relaxed">
           <i class="fa-solid fa-circle-check text-hankook-orange ml-1"></i>
           شامل التركيب والترصيص وبلف الهواء مجاناً • فحص مجاني لحساسات TPMS • الأسعار شاملة الضريبة • الموقع: محطة القرني - فرع هنكوك •
           <span class="text-hankook-orange font-black">ساري حتى 15 يناير 2027</span>
@@ -382,13 +364,13 @@
       </div>
 
       <!-- Real-Time Search & Brand Filter Bar -->
-      <div class="bg-hankook-offwhite border-2 border-hankook-black rounded-2xl p-4 shadow-crisp mb-8">
+      <div class="bg-white border border-slate-300 rounded-2xl p-4 shadow-crisp mb-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
           <!-- Search Input -->
           <div class="lg:col-span-7 relative">
             <input type="text" id="offerSearchInput" oninput="filterYearEndOffers()"
                    placeholder="ابحث بنوع سيارتك (كامري، كورولا، يوكن، تاهو، إلنترا...) أو مقاس الإطار (مثل 205/55)..."
-                   class="w-full bg-white border-2 border-hankook-black focus:border-hankook-orange rounded-xl py-3 pr-11 pl-10 text-sm font-bold text-hankook-black placeholder-stone-400 outline-none transition" />
+                   class="w-full bg-white border border-slate-300 focus:border-hankook-orange rounded-xl py-3 pr-11 pl-10 text-sm font-bold text-hankook-black placeholder-stone-400 outline-none transition" />
             <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-hankook-orange"></i>
             <button id="clearOfferSearch" onclick="clearOfferSearch()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-hankook-black p-1" aria-label="مسح البحث">
               <i class="fa-solid fa-circle-xmark text-lg"></i>
@@ -397,13 +379,13 @@
 
           <!-- Brand Filter Buttons -->
           <div class="lg:col-span-5 flex items-center gap-2 overflow-x-auto no-scrollbar">
-            <button onclick="setOfferBrandFilter('all', this)" class="offer-brand-btn active bg-hankook-black text-white border-2 border-hankook-black px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition">
+            <button onclick="setOfferBrandFilter('all', this)" class="offer-brand-btn active bg-hankook-black text-white border border-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition">
               الكل (12)
             </button>
-            <button onclick="setOfferBrandFilter('Comforser', this)" class="offer-brand-btn bg-white text-hankook-black border-2 border-hankook-black hover:bg-hankook-orange hover:text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition">
+            <button onclick="setOfferBrandFilter('Comforser', this)" class="offer-brand-btn bg-white text-hankook-black border border-slate-200 hover:bg-hankook-orange hover:text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition">
               كومفورسر Comforser (10)
             </button>
-            <button onclick="setOfferBrandFilter('Doveroad', this)" class="offer-brand-btn bg-white text-hankook-black border-2 border-hankook-black hover:bg-hankook-orange hover:text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition">
+            <button onclick="setOfferBrandFilter('Doveroad', this)" class="offer-brand-btn bg-white text-hankook-black border border-slate-200 hover:bg-hankook-orange hover:text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition">
               دوفرود Doveroad (2)
             </button>
           </div>
@@ -420,7 +402,7 @@
       </div>
 
       <!-- Empty Search State -->
-      <div id="offersEmptyState" class="hidden text-center py-12 bg-hankook-offwhite border-2 border-hankook-black rounded-2xl mt-4">
+      <div id="offersEmptyState" class="hidden text-center py-12 bg-white border border-slate-300 rounded-2xl mt-4">
         <i class="fa-solid fa-car-rear text-4xl text-stone-400 mb-3"></i>
         <h3 class="text-lg font-black text-hankook-black">لم نجد مقاساً مطابقاً لبحثك ضمن العروض الـ 12</h3>
         <p class="text-sm font-semibold text-stone-600 mt-1 mb-4">يتوفر لدينا أكثر من 15 ماركة عالمية بجميع المقاسات — تواصل معنا وسنسعّر لك فوراً!</p>
@@ -460,7 +442,7 @@
   <!-- =====================================================================
        6. INTERACTIVE INSTANT QUOTE CALCULATOR
        ===================================================================== -->
-  <section id="calculator" class="py-12 sm:py-16 bg-hankook-black text-white border-y-2 border-hankook-orange">
+  <section id="calculator" class="py-12 sm:py-16 bg-hankook-black text-white border-y border-hankook-orange/30">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
       <div class="text-center mb-8">
         <span class="inline-flex items-center gap-1.5 bg-hankook-orange text-white text-xs font-black px-3.5 py-1 rounded-full mb-2">
@@ -475,12 +457,12 @@
         </p>
       </div>
 
-      <form id="quoteForm" onsubmit="sendWhatsAppQuote(event)" class="bg-white text-hankook-black border-2 border-hankook-orange rounded-3xl p-5 sm:p-8 shadow-crisp-orange">
+      <form id="quoteForm" onsubmit="sendWhatsAppQuote(event)" class="bg-white text-hankook-black border border-hankook-orange/40 rounded-3xl p-5 sm:p-8 shadow-crisp-orange">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
           <!-- Brand Select -->
           <div>
             <label for="calcBrand" class="block text-sm font-black mb-1.5">1. اختر ماركة الإطارات (التواير)</label>
-            <select id="calcBrand" class="w-full bg-hankook-offwhite border-2 border-hankook-black rounded-xl py-3 px-4 text-sm font-bold outline-none focus:border-hankook-orange transition">
+            <select id="calcBrand" class="w-full bg-white border border-slate-300 rounded-xl py-3 px-4 text-sm font-bold outline-none focus:border-hankook-orange transition">
               <!-- Populated from brands array -->
             </select>
           </div>
@@ -488,7 +470,7 @@
           <!-- Vehicle Type Select -->
           <div>
             <label for="calcVehicle" class="block text-sm font-black mb-1.5">2. نوع المركبة</label>
-            <select id="calcVehicle" class="w-full bg-hankook-offwhite border-2 border-hankook-black rounded-xl py-3 px-4 text-sm font-bold outline-none focus:border-hankook-orange transition">
+            <select id="calcVehicle" class="w-full bg-white border border-slate-300 rounded-xl py-3 px-4 text-sm font-bold outline-none focus:border-hankook-orange transition">
               <option value="سيدان / سيارة صغيرة">سيدان / سيارة صغيرة</option>
               <option value="كروس أوفر / SUV متوسط">كروس أوفر / SUV متوسط</option>
               <option value="دفع رباعي / جيب (4x4)">دفع رباعي / جيب (4x4)</option>
@@ -501,7 +483,7 @@
           <!-- Service Select -->
           <div>
             <label for="calcService" class="block text-sm font-black mb-1.5">3. الخدمة المطلوبة</label>
-            <select id="calcService" class="w-full bg-hankook-offwhite border-2 border-hankook-black rounded-xl py-3 px-4 text-sm font-bold outline-none focus:border-hankook-orange transition">
+            <select id="calcService" class="w-full bg-white border border-slate-300 rounded-xl py-3 px-4 text-sm font-bold outline-none focus:border-hankook-orange transition">
               <option value="طقم 4 إطارات (تواير) جديد + تركيب وترصيص">طقم 4 إطارات (تواير) جديد + تركيب وترصيص</option>
               <option value="تغيير إطارين (2 تواير)">تغيير إطارين (2 تواير)</option>
               <option value="إطار واحد / تبديل طوارئ">إطار واحد / تبديل طوارئ</option>
@@ -517,7 +499,7 @@
           <div>
             <label for="calcDetails" class="block text-sm font-black mb-1.5">4. مقاس الإطار أو موديل السيارة (اختياري)</label>
             <input type="text" id="calcDetails" placeholder="مثال: كامري 2024 أو مقاس 205/55R16"
-                   class="w-full bg-hankook-offwhite border-2 border-hankook-black rounded-xl py-3 px-4 text-sm font-bold outline-none focus:border-hankook-orange transition" />
+                   class="w-full bg-white border border-slate-300 rounded-xl py-3 px-4 text-sm font-bold outline-none focus:border-hankook-orange transition" />
           </div>
         </div>
 
@@ -549,7 +531,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
         <!-- Service 1 -->
         <div class="crisp-card rounded-2xl p-5 flex items-start gap-4">
-          <div class="w-12 h-12 rounded-xl bg-hankook-orange text-white border-2 border-hankook-black flex items-center justify-center shrink-0 text-xl">
+          <div class="w-12 h-12 rounded-xl bg-hankook-orange text-white border border-slate-200 flex items-center justify-center shrink-0 text-xl">
             <i class="fa-solid fa-microchip"></i>
           </div>
           <div>
@@ -560,7 +542,7 @@
 
         <!-- Service 2 -->
         <div class="crisp-card rounded-2xl p-5 flex items-start gap-4">
-          <div class="w-12 h-12 rounded-xl bg-hankook-black text-hankook-orange border-2 border-hankook-black flex items-center justify-center shrink-0 text-xl">
+          <div class="w-12 h-12 rounded-xl bg-hankook-black text-hankook-orange border border-slate-200 flex items-center justify-center shrink-0 text-xl">
             <i class="fa-solid fa-car-battery"></i>
           </div>
           <div>
@@ -571,7 +553,7 @@
 
         <!-- Service 3 -->
         <div class="crisp-card rounded-2xl p-5 flex items-start gap-4">
-          <div class="w-12 h-12 rounded-xl bg-hankook-orange text-white border-2 border-hankook-black flex items-center justify-center shrink-0 text-xl">
+          <div class="w-12 h-12 rounded-xl bg-hankook-orange text-white border border-slate-200 flex items-center justify-center shrink-0 text-xl">
             <i class="fa-solid fa-compass-drafting"></i>
           </div>
           <div>
@@ -582,7 +564,7 @@
 
         <!-- Service 4 -->
         <div class="crisp-card rounded-2xl p-5 flex items-start gap-4">
-          <div class="w-12 h-12 rounded-xl bg-hankook-black text-hankook-orange border-2 border-hankook-black flex items-center justify-center shrink-0 text-xl">
+          <div class="w-12 h-12 rounded-xl bg-hankook-black text-hankook-orange border border-slate-200 flex items-center justify-center shrink-0 text-xl">
             <i class="fa-solid fa-wind"></i>
           </div>
           <div>
@@ -593,7 +575,7 @@
 
         <!-- Service 5 -->
         <div class="crisp-card rounded-2xl p-5 flex items-start gap-4">
-          <div class="w-12 h-12 rounded-xl bg-hankook-orange text-white border-2 border-hankook-black flex items-center justify-center shrink-0 text-xl">
+          <div class="w-12 h-12 rounded-xl bg-hankook-orange text-white border border-slate-200 flex items-center justify-center shrink-0 text-xl">
             <i class="fa-solid fa-oil-can"></i>
           </div>
           <div>
@@ -604,7 +586,7 @@
 
         <!-- Service 6 -->
         <div class="crisp-card rounded-2xl p-5 flex items-start gap-4">
-          <div class="w-12 h-12 rounded-xl bg-hankook-black text-hankook-orange border-2 border-hankook-black flex items-center justify-center shrink-0 text-xl">
+          <div class="w-12 h-12 rounded-xl bg-hankook-black text-hankook-orange border border-slate-200 flex items-center justify-center shrink-0 text-xl">
             <i class="fa-solid fa-smog"></i>
           </div>
           <div>
@@ -615,9 +597,9 @@
       </div>
 
       <!-- Fleet Platforms Banner -->
-      <div class="mt-8 bg-white border-2 border-hankook-black rounded-2xl p-5 shadow-crisp flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="mt-8 bg-white border border-slate-200 rounded-2xl p-5 shadow-crisp flex flex-col md:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-3 text-center md:text-right">
-          <div class="w-11 h-11 rounded-xl bg-hankook-orange/15 text-hankook-orange border-2 border-hankook-black flex items-center justify-center text-xl shrink-0">
+          <div class="w-11 h-11 rounded-xl bg-hankook-orange/15 text-hankook-orange border border-slate-200 flex items-center justify-center text-xl shrink-0">
             <i class="fa-solid fa-building-shield"></i>
           </div>
           <div>
@@ -626,9 +608,9 @@
           </div>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-2.5">
-          <span class="bg-hankook-offwhite border-2 border-hankook-black px-4 py-2 rounded-xl text-xs sm:text-sm font-black shadow-crisp-sm">قسيمة بلس</span>
-          <span class="bg-hankook-offwhite border-2 border-hankook-black px-4 py-2 rounded-xl text-xs sm:text-sm font-black shadow-crisp-sm">بيترو اب (PetroApp)</span>
-          <span class="bg-hankook-offwhite border-2 border-hankook-black px-4 py-2 rounded-xl text-xs sm:text-sm font-black shadow-crisp-sm">كفرات بلس</span>
+          <span class="bg-white border border-slate-300 px-4 py-2 rounded-xl text-xs sm:text-sm font-black shadow-crisp-sm">قسيمة بلس</span>
+          <span class="bg-white border border-slate-300 px-4 py-2 rounded-xl text-xs sm:text-sm font-black shadow-crisp-sm">بيترو اب (PetroApp)</span>
+          <span class="bg-white border border-slate-300 px-4 py-2 rounded-xl text-xs sm:text-sm font-black shadow-crisp-sm">كفرات بلس</span>
         </div>
       </div>
     </div>
@@ -637,7 +619,7 @@
   <!-- =====================================================================
        8. CUSTOMER REVIEWS
        ===================================================================== -->
-  <section class="py-12 sm:py-14 bg-white border-t-2 border-hankook-black">
+  <section class="py-12 sm:py-14 bg-white border-t border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-8">
         <h2 class="text-2xl sm:text-3xl font-black text-hankook-black">
@@ -647,7 +629,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-        <div class="bg-hankook-offwhite border-2 border-hankook-black rounded-2xl p-5 shadow-crisp-sm">
+        <div class="bg-white border border-slate-300 rounded-2xl p-5 shadow-crisp-sm">
           <div class="flex items-center gap-1 text-hankook-orange mb-2 text-sm">
             <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
           </div>
@@ -657,7 +639,7 @@
           <div class="text-xs font-black text-hankook-black">— أبو فهد الشمري • الخفجي</div>
         </div>
 
-        <div class="bg-hankook-offwhite border-2 border-hankook-black rounded-2xl p-5 shadow-crisp-sm">
+        <div class="bg-white border border-slate-300 rounded-2xl p-5 shadow-crisp-sm">
           <div class="flex items-center gap-1 text-hankook-orange mb-2 text-sm">
             <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
           </div>
@@ -667,7 +649,7 @@
           <div class="text-xs font-black text-hankook-black">— بدر العازمي • دولة الكويت</div>
         </div>
 
-        <div class="bg-hankook-offwhite border-2 border-hankook-black rounded-2xl p-5 shadow-crisp-sm">
+        <div class="bg-white border border-slate-300 rounded-2xl p-5 shadow-crisp-sm">
           <div class="flex items-center gap-1 text-hankook-orange mb-2 text-sm">
             <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
           </div>
@@ -683,11 +665,14 @@
   <!-- =====================================================================
        FOOTER & BRANCH LOCATION
        ===================================================================== -->
-  <footer id="location" class="bg-hankook-black text-white border-t-4 border-hankook-orange pt-12 pb-8">
+  <footer id="location" class="bg-hankook-black text-white border-t border-hankook-orange/40 pt-12 pb-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/15">
         <!-- Brand Info -->
         <div class="md:col-span-5">
+          <div class="inline-block bg-white rounded-2xl px-4 py-3 mb-4 shadow-sm">
+            <img src="logo.png" alt="شعار شركة مجال الذهبية التجارية" class="h-20 sm:h-24 w-auto" />
+          </div>
           <h3 class="text-xl sm:text-2xl font-black text-white mb-2">
             شركة مجال الذهبية التجارية للإطارات هنكوك
           </h3>
@@ -699,7 +684,7 @@
             <span>الموقع: الخفجي – شارع مكة المكرمة (محطة القرني - فرع هنكوك)</span>
           </p>
           <div class="flex flex-wrap items-center gap-2.5">
-            <button onclick="downloadVCard()" class="bg-white text-hankook-black hover:bg-hankook-orange hover:text-white font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-white transition inline-flex items-center gap-2 cursor-pointer">
+            <button onclick="downloadVCard()" class="bg-white text-hankook-black hover:bg-hankook-orange hover:text-white font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-white/70 transition inline-flex items-center gap-2 cursor-pointer">
               <i class="fa-solid fa-address-card text-hankook-orange"></i>
               <span>حفظ جهة الاتصال (.vcf)</span>
             </button>
@@ -712,7 +697,7 @@
 
         <!-- Direct Contact -->
         <div class="md:col-span-4">
-          <h4 class="text-base font-black text-white mb-3 border-r-4 border-hankook-orange pr-2.5">تواصل معنا مباشرة</h4>
+          <h4 class="text-base font-black text-white mb-3 border-r-2 border-hankook-orange pr-2.5">تواصل معنا مباشرة</h4>
           <ul class="space-y-3 text-sm font-bold">
             <li>
               <a href="tel:00966551446580" class="flex items-center gap-3 text-stone-200 hover:text-hankook-orange transition">
@@ -737,7 +722,7 @@
 
         <!-- Coverage -->
         <div class="md:col-span-3">
-          <h4 class="text-base font-black text-white mb-3 border-r-4 border-hankook-orange pr-2.5">نطاق التغطية</h4>
+          <h4 class="text-base font-black text-white mb-3 border-r-2 border-hankook-orange pr-2.5">نطاق التغطية</h4>
           <div class="flex flex-wrap gap-2 text-xs font-bold">
             <span class="bg-white/10 border border-white/15 px-3 py-1.5 rounded-lg">الخفجي</span>
             <span class="bg-white/10 border border-white/15 px-3 py-1.5 rounded-lg">السفانية</span>
@@ -758,12 +743,12 @@
   <a href="https://wa.me/966551446580?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1%D8%A7%D8%AA%20%28%D9%85%D8%AD%D8%B7%D8%A9%20%D8%A7%D9%84%D9%82%D8%B1%D9%86%D9%8A%20-%20%D9%81%D8%B1%D8%B9%20%D9%87%D9%86%D9%83%D9%88%D9%83%29"
      target="_blank" rel="noopener noreferrer"
      aria-label="واتساب مباشر"
-     class="fixed bottom-5 left-5 z-50 bg-[#25D366] hover:bg-[#1fb858] text-white border-2 border-hankook-black shadow-crisp w-14 h-14 rounded-full flex items-center justify-center text-3xl transition transform hover:scale-105 active:scale-95">
+     class="fixed bottom-5 left-5 z-50 bg-[#25D366] hover:bg-[#1fb858] text-white border border-slate-200 shadow-crisp w-14 h-14 rounded-full flex items-center justify-center text-3xl transition transform hover:scale-105 active:scale-95">
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
   <!-- Toast Notification (replaces alert) -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-hankook-black text-white border-2 border-hankook-orange px-5 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300">
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-hankook-black text-white border border-hankook-orange/40 px-5 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300">
     <i class="fa-solid fa-circle-check text-hankook-orange"></i>
     <span id="toastText">تم التنفيذ بنجاح</span>
   </div>
@@ -940,20 +925,20 @@
               <!-- Header: Size & Production Badge -->
               <div class="flex items-start justify-between gap-2 mb-3">
                 <div>
-                  <div class="inline-block bg-hankook-black text-white text-xl font-black px-3.5 py-1 rounded-xl border-2 border-hankook-black tracking-wide" dir="ltr">
+                  <div class="inline-block bg-hankook-black text-white text-xl font-black px-3.5 py-1 rounded-xl border border-slate-200 tracking-wide" dir="ltr">
                     ${item.size}
                   </div>
                   <div class="mt-1.5 text-sm font-black text-hankook-black">
                     ${item.brandAr} <span class="text-xs font-bold text-stone-500">(${item.brandEn})</span>
                   </div>
                 </div>
-                <span class="bg-emerald-50 text-emerald-700 border-2 border-emerald-600 text-[11px] font-black px-2.5 py-1 rounded-lg whitespace-nowrap">
+                <span class="bg-emerald-50 text-emerald-700 border border-emerald-600 text-[11px] font-black px-2.5 py-1 rounded-lg whitespace-nowrap">
                   إنتاج 2026
                 </span>
               </div>
 
               <!-- Price Box -->
-              <div class="bg-hankook-offwhite border-2 border-hankook-black rounded-xl p-3.5 mb-3.5">
+              <div class="bg-white border border-slate-300 rounded-xl p-3.5 mb-3.5">
                 <div class="flex items-center justify-between text-xs font-extrabold mb-1.5">
                   <span class="text-stone-700">السعر للطقم (4 إطارات)</span>
                   <span class="bg-hankook-orange text-white px-2 py-0.5 rounded-md">وفّر ${saved} ريال</span>
