@@ -159,6 +159,30 @@
     h1, h2 {
       text-wrap: balance;
     }
+    /* Offers accordion: smooth height animation (grid-rows technique) */
+    .offers-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.45s ease;
+    }
+    .offers-collapse.open {
+      grid-template-rows: 1fr;
+    }
+    .offers-collapse > div {
+      overflow: hidden;
+      min-height: 0;
+    }
+    /* Fallback for browsers without grid-row animation support */
+    @supports not (grid-template-rows: 1fr) {
+      .offers-collapse > div { display: none; }
+      .offers-collapse.open > div { display: block; }
+    }
+    .offers-chevron {
+      transition: transform 0.35s ease;
+    }
+    .offers-open .offers-chevron {
+      transform: rotate(180deg);
+    }
     input:focus-visible, select:focus-visible, a:focus-visible, button:focus-visible {
       outline: 2px solid rgba(232, 93, 4, 0.55);
       outline-offset: 2px;
@@ -369,6 +393,32 @@
         </p>
       </div>
 
+      <!-- Single collapsed card: tapping it reveals all offers -->
+      <div id="offersToggleCard" class="crisp-card rounded-3xl overflow-hidden max-w-3xl mx-auto">
+        <button type="button" id="offersToggleBtn" onclick="toggleOffers()" aria-expanded="false" aria-controls="offersPanel"
+                class="w-full text-right px-5 py-5 sm:px-8 sm:py-6 flex items-center justify-between gap-4 cursor-pointer bg-white hover:bg-hankook-offwhite transition">
+          <span class="flex items-center gap-4 min-w-0">
+            <span class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-hankook-orange text-white flex items-center justify-center text-2xl shrink-0 shadow-crisp-sm">
+              <i class="fa-solid fa-tags"></i>
+            </span>
+            <span class="min-w-0">
+              <span class="block text-xl sm:text-2xl font-black text-hankook-black">عروضنا</span>
+              <span class="block text-xs sm:text-sm font-bold text-stone-600 mt-0.5">عروض آخر العام — 12 مقاسًا بسعر الطقم الشامل الضريبة والتركيب</span>
+            </span>
+          </span>
+          <span class="flex flex-col items-center gap-1 shrink-0">
+            <span class="offers-chevron w-10 h-10 rounded-full border border-slate-300 bg-hankook-offwhite text-hankook-black flex items-center justify-center text-base">
+              <i class="fa-solid fa-chevron-down"></i>
+            </span>
+            <span id="offersToggleHint" class="text-[11px] font-extrabold text-hankook-orange">اضغط لعرض العروض</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Collapsible offers panel (hidden by default) -->
+      <div id="offersPanel" class="offers-collapse">
+        <div>
+          <div class="pt-8" id="offersPanelInner">
       <!-- Real-Time Search & Brand Filter Bar -->
       <div class="bg-white border border-slate-300 rounded-2xl p-4 sm:p-5 shadow-crisp mb-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
@@ -418,6 +468,9 @@
           <i class="fa-brands fa-whatsapp text-lg"></i>
           <span>اطلب مقاسك عبر واتساب</span>
         </a>
+      </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1100,10 +1153,38 @@
       }, 2800);
     }
 
+    // Offers accordion: collapsed by default, expands on tap
+    let offersOpenedOnce = false;
+    function toggleOffers(forceOpen) {
+      const panel = document.getElementById("offersPanel");
+      const btn = document.getElementById("offersToggleBtn");
+      const hint = document.getElementById("offersToggleHint");
+      const card = document.getElementById("offersToggleCard");
+      const isOpen = panel.classList.contains("open");
+      const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !isOpen;
+      panel.classList.toggle("open", shouldOpen);
+      if (shouldOpen) panel.removeAttribute("aria-hidden");
+      else panel.setAttribute("aria-hidden", "true");
+      btn.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+      card.classList.toggle("offers-open", shouldOpen);
+      if (hint) hint.textContent = shouldOpen ? "اضغط للإخفاء" : "اضغط لعرض العروض";
+      if (shouldOpen && !offersOpenedOnce) {
+        offersOpenedOnce = true;
+        renderOffers(yearEndOffers);
+      }
+    }
+
     // Initialize page
     window.addEventListener("DOMContentLoaded", () => {
-      renderOffers(yearEndOffers);
       renderBrands();
+      if (window.location.hash === "#year-end-offers") {
+        toggleOffers(true);
+      }
+    });
+
+    // Nav / hero links to #year-end-offers should also reveal the offers
+    document.querySelectorAll('a[href="#year-end-offers"]').forEach(link => {
+      link.addEventListener("click", () => toggleOffers(true));
     });
   </script>
 </body>
