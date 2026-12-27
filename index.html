@@ -868,6 +868,10 @@
               <i class="fa-solid fa-address-card text-hankook-orange"></i>
               <span>حفظ جهة الاتصال (.vcf)</span>
             </button>
+            <button onclick="saveSiteShortcut()" class="bg-hankook-orange text-white hover:bg-white hover:text-hankook-black font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-hankook-orange transition inline-flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-bookmark"></i>
+              <span>حفظ الموقع للرجوع لاحقًا</span>
+            </button>
           </div>
         </div>
 
@@ -1308,6 +1312,37 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
       showToast("تم حفظ ملف جهة الاتصال بنجاح");
+    }
+
+    // Save current page as a shortcut/bookmark to return later
+    function saveSiteShortcut() {
+      const title = "شركة مجال الذهبية التجارية للإطارات هنكوك - فرع الخفجي";
+      const url = window.location.href;
+
+      // Desktop browsers: native bookmark dialog
+      if (window.external && window.external.AddFavorite) {
+        window.external.AddFavorite(url, title);
+        showToast("تمت إضافة الموقع إلى المفضلة");
+        return;
+      }
+      if (window.sidebar && window.sidebar.addPanel) {
+        window.sidebar.addPanel(title, url, "");
+        showToast("تمت إضافة الموقع إلى المفضلة");
+        return;
+      }
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const isAndroid = /android/i.test(navigator.userAgent);
+      if (isIOS) {
+        showToast("للحفظ: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية»");
+      } else if (isAndroid) {
+        showToast("للحفظ: افتح قائمة المتصفح (⋮) ثم «إضافة إلى الشاشة الرئيسية»");
+      } else {
+        showToast("للحفظ اضغط Ctrl + D ثم Enter");
+      }
+      // Also copy the page link so it can be pasted anywhere later
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(function () {});
+      }
     }
 
 
