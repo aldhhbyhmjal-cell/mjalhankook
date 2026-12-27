@@ -183,6 +183,25 @@
     .offers-open .offers-chevron {
       transform: rotate(180deg);
     }
+
+    /* Brand logo thumbnails (uniform size, site identity) */
+    .brand-logo {
+      width: 72px; height: 38px; margin: 0 auto 8px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; border-radius: 10px;
+      background: #FFFFFF; border: 1px solid #E2E8F0;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.6);
+    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: contain; padding: 3px; display:block; }
+    .brand-mono {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; letter-spacing: .02em;
+      font-size: 15px; line-height: 1; color: #FFFFFF;
+      background: linear-gradient(135deg, #202226 0%, #33373E 55%, #E85D04 130%);
+      text-transform: uppercase;
+    }
+    .brand-card-featured .brand-logo { border-color: rgba(232,93,4,.45); background: #FFF7ED; }
     input:focus-visible, select:focus-visible, a:focus-visible, button:focus-visible {
       outline: 2px solid rgba(232, 93, 4, 0.55);
       outline-offset: 2px;
@@ -242,7 +261,7 @@
         <a href="#year-end-offers" class="px-3 py-1.5 rounded-lg bg-hankook-orange/10 text-hankook-orange border border-hankook-orange/30 transition">
           عروض آخر العام
         </a>
-        <a href="#brands" class="px-3 py-1.5 rounded-lg hover:bg-hankook-orange/10 hover:text-hankook-orange transition">شعارات الماركات (56)</a>
+        <a href="#brands" class="px-3 py-1.5 rounded-lg hover:bg-hankook-orange/10 hover:text-hankook-orange transition">شعارات الماركات (58)</a>
         <a href="#calculator" class="px-3 py-1.5 rounded-lg hover:bg-hankook-orange/10 hover:text-hankook-orange transition">حاسبة التسعيرة</a>
         <a href="#services" class="px-3 py-1.5 rounded-lg hover:bg-hankook-orange/10 hover:text-hankook-orange transition">خدمات الفرع</a>
         <a href="#location" class="px-3 py-1.5 rounded-lg hover:bg-hankook-orange/10 hover:text-hankook-orange transition">موقع الفرع</a>
@@ -268,7 +287,7 @@
     <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1.5">
       <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg font-bold hover:bg-hankook-offwhite">الرئيسية</a>
       <a href="#year-end-offers" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg font-extrabold bg-hankook-orange/10 text-hankook-orange">عروض آخر العام (12 مقاس)</a>
-      <a href="#brands" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg font-bold hover:bg-hankook-offwhite">شعارات الماركات (56)</a>
+      <a href="#brands" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg font-bold hover:bg-hankook-offwhite">شعارات الماركات (58)</a>
       <a href="#calculator" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg font-bold hover:bg-hankook-offwhite">حاسبة التسعيرة</a>
       <a href="#services" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg font-bold hover:bg-hankook-offwhite">خدمات الفرع</a>
       <a href="#location" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg font-bold hover:bg-hankook-offwhite">موقع الفرع</a>
@@ -290,7 +309,7 @@
 
           <h1 class="text-3xl sm:text-5xl font-black text-hankook-black leading-[1.2] mb-4">
             شركة مجال الذهبية التجارية
-            <span class="block text-hankook-orange mt-1">للإطارات (تواير) هنكوك وأكثر من 56 ماركة عالمية</span>
+            <span class="block text-hankook-orange mt-1">للإطارات (تواير) هنكوك وأكثر من 58 ماركة عالمية</span>
           </h1>
 
           <p class="text-sm sm:text-lg text-stone-700 font-semibold leading-relaxed mb-6 max-w-2xl">
@@ -316,7 +335,7 @@
               <div class="text-[11px] font-bold text-stone-700">خدمة متواصلة</div>
             </div>
             <div class="bg-white border border-slate-200 rounded-xl p-3 text-center shadow-crisp-sm">
-              <div class="text-lg sm:text-xl font-black text-hankook-black">56+</div>
+              <div class="text-lg sm:text-xl font-black text-hankook-black">58+</div>
               <div class="text-[11px] font-bold text-stone-700">ماركة عالمية</div>
             </div>
             <div class="bg-white border border-slate-200 rounded-xl p-3 text-center shadow-crisp-sm">
@@ -461,7 +480,7 @@
       <div id="offersEmptyState" class="hidden text-center py-12 bg-white border border-slate-300 rounded-2xl mt-4">
         <i class="fa-solid fa-car-rear text-4xl text-stone-400 mb-3"></i>
         <h3 class="text-lg font-black text-hankook-black">لم نجد مقاساً مطابقاً لبحثك ضمن العروض الـ 12</h3>
-        <p class="text-sm font-semibold text-stone-600 mt-1 mb-4">يتوفر لدينا أكثر من 56 ماركة عالمية بجميع المقاسات — تواصل معنا وسنسعّر لك فوراً!</p>
+        <p class="text-sm font-semibold text-stone-600 mt-1 mb-4">يتوفر لدينا أكثر من 58 ماركة عالمية بجميع المقاسات — تواصل معنا وسنسعّر لك فوراً!</p>
         <a href="https://wa.me/966551446580?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%86%20%D9%85%D9%82%D8%A7%D8%B3%20%D8%A5%D8%B7%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A"
            target="_blank" rel="noopener noreferrer"
            class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-black">
@@ -485,7 +504,7 @@
           تشكيلة شاملة • ضمان الوكيل
         </span>
         <h2 class="text-2xl sm:text-4xl font-black text-hankook-black">
-          شعارات الماركات العالمية <span class="text-hankook-orange">(56 ماركة)</span>
+          شعارات الماركات العالمية <span class="text-hankook-orange">(58 ماركة)</span>
         </h2>
         <p class="text-sm sm:text-base font-bold text-stone-600 mt-2">
           اضغط على أي ماركة ليتم اختيارها تلقائياً في حاسبة التسعيرة الفورية عبر واتساب
@@ -502,7 +521,7 @@
             </span>
             <span class="min-w-0">
               <span class="block text-xl sm:text-2xl font-black text-hankook-black">ماركاتنا العالمية</span>
-              <span class="block text-xs sm:text-sm font-bold text-stone-600 mt-0.5">56 ماركة إطارات متوفرة في السوق السعودي — اضغط أي ماركة لتسعيرتها فورًا</span>
+              <span class="block text-xs sm:text-sm font-bold text-stone-600 mt-0.5">58 ماركة إطارات متوفرة في السوق السعودي — اضغط أي ماركة لتسعيرتها فورًا</span>
             </span>
           </span>
           <span class="flex flex-col items-center gap-1 shrink-0">
@@ -1007,7 +1026,9 @@
       { en: "Sumitomo", ar: "سوميتومو" },
       { en: "Nankang", ar: "نانكانغ" },
       { en: "Delinte", ar: "ديلينتي" },
-      { en: "Milestar", ar: "مايلستار" }
+      { en: "Milestar", ar: "مايلستار" },
+      { en: "Haman", ar: "هامان" },
+      { en: "Ultraforce", ar: "ألترا فورس" }
     ];
 
     let activeOfferBrand = "all";
@@ -1140,13 +1161,17 @@
       const grid = document.getElementById("brandsGrid");
       const select = document.getElementById("calcBrand");
 
-      grid.innerHTML = globalBrands.map(b => `
+      grid.innerHTML = globalBrands.map(b => {
+        const mono = (b.en.replace(/[^A-Za-z]/g,'').slice(0,2) || 'MJ').toUpperCase();
+        const logo = b.logo ? `<img src="${b.logo}" alt="شعار ${b.en}" loading="lazy" onerror="this.outerHTML='<span class=\\'brand-mono\\'>${mono}</span>'">` : `<span class="brand-mono">${mono}</span>`;
+        return `
         <button type="button" onclick="selectBrandForQuote('${b.ar} (${b.en})')"
-                class="crisp-card rounded-2xl p-3.5 text-center flex flex-col items-center justify-center gap-1 cursor-pointer ${b.featured ? 'bg-hankook-orange/10 border-hankook-orange' : 'bg-white'}">
+                class="crisp-card rounded-2xl p-3.5 text-center flex flex-col items-center justify-center gap-1.5 cursor-pointer ${b.featured ? 'brand-card-featured bg-hankook-orange/10 border-hankook-orange' : 'bg-white'}">
+          <span class="brand-logo" aria-hidden="true">${logo}</span>
           <span class="text-sm sm:text-base font-black text-hankook-black tracking-wide" dir="ltr">${b.en}</span>
           <span class="text-xs font-bold ${b.featured ? 'text-hankook-orange' : 'text-stone-600'}">${b.ar}</span>
-        </button>
-      `).join("");
+        </button>`;
+      }).join("");
 
       select.innerHTML = globalBrands.map(b =>
         `<option value="${b.ar} (${b.en})">${b.ar} (${b.en})</option>`
