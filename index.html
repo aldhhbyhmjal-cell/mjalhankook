@@ -321,6 +321,7 @@
         <a href="#calculator" class="px-3 py-1.5 rounded-lg hover:bg-hankook-orange/10 hover:text-hankook-orange transition">حاسبة التسعيرة</a>
         <a href="#services" class="px-3 py-1.5 rounded-lg hover:bg-hankook-orange/10 hover:text-hankook-orange transition">خدمات الفرع</a>
         <a href="#location" class="px-3 py-1.5 rounded-lg hover:bg-hankook-orange/10 hover:text-hankook-orange transition">موقع الفرع</a>
+        <a href="#warranty" class="px-3 py-1.5 rounded-lg hover:bg-hankook-orange/10 hover:text-hankook-orange transition">الضمان</a>
       </nav>
 
       <!-- Action Buttons -->
@@ -347,6 +348,7 @@
       <a href="#calculator" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg font-bold hover:bg-hankook-offwhite">حاسبة التسعيرة</a>
       <a href="#services" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg font-bold hover:bg-hankook-offwhite">خدمات الفرع</a>
       <a href="#location" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg font-bold hover:bg-hankook-offwhite">موقع الفرع</a>
+      <a href="#warranty" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg font-bold hover:bg-hankook-offwhite">سياسة وشروط الضمان</a>
     </div>
   </header>
 
@@ -1122,6 +1124,90 @@
   </section>
 
   <!-- =====================================================================
+       WARRANTY POLICY & TERMS
+       ===================================================================== -->
+  <section id="warranty" class="py-10 sm:py-16 bg-white border-t border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <!-- Mobile-only prominent toggle (desktop shows the full header below) -->
+      <button type="button" id="warrantyToggleBtn" class="section-toggle-card mobile-toggle-btn crisp-card" onclick="toggleSection('warranty')" aria-expanded="false" aria-controls="warrantyPanel">
+        <span class="flex items-center gap-3 min-w-0">
+          <span class="w-12 h-12 rounded-2xl bg-hankook-orange text-white flex items-center justify-center text-2xl shrink-0 shadow-crisp-sm"><i class="fa-solid fa-shield-halved"></i></span>
+          <span class="min-w-0">
+            <span class="block text-lg font-black text-hankook-black">سياسة وشروط الضمان</span>
+            <span id="warrantyToggleHint" class="block text-[11px] font-extrabold text-hankook-orange mt-0.5">اضغط لعرض سياسة الضمان وشروط كل شركة</span>
+          </span>
+        </span>
+        <span class="offers-chevron w-10 h-10 rounded-full border border-slate-300 bg-hankook-offwhite text-hankook-black flex items-center justify-center text-base"><i class="fa-solid fa-chevron-down"></i></span>
+      </button>
+      <div id="warrantyPanel" class="mobile-collapse" aria-hidden="false">
+        <div>
+          <div class="pt-6 sm:pt-0">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+              <span class="inline-flex items-center gap-1.5 bg-hankook-black text-white text-xs font-black px-3.5 py-1 rounded-full mb-3">
+                <i class="fa-solid fa-shield-halved"></i>
+                ضمان الإطارات
+              </span>
+              <h2 class="text-2xl sm:text-4xl font-black text-hankook-black">سياسة وشروط الضمان</h2>
+              <p class="text-sm sm:text-base font-bold text-stone-600 mt-2 leading-relaxed">سياسة موحدة واضحة لجميع الماركات التي نبيعها، مع ملخص الضمان الموثّق لكل شركة ورابط مصدرها الرسمي. عند أي تعارض بين هذا الملخص وشروط الشركة المصنّعة المعتمدة، تكون شروط الشركة المصنّعة هي المرجع النهائي.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 text-right">
+              <div class="crisp-card rounded-3xl bg-hankook-offwhite border border-slate-200 p-5 sm:p-6">
+                <h3 class="text-base sm:text-lg font-black text-hankook-black flex items-center gap-2 mb-3"><i class="fa-solid fa-circle-check text-hankook-orange"></i> ما الذي يغطيه الضمان؟</h3>
+                <ul class="space-y-2 text-sm font-bold text-stone-700 leading-relaxed list-disc pr-5">
+                  <li>عيوب التصنيع والخامات والصنعة في الإطار، مثل انفصال الطبقات أو تشقق الجدار الجانبي أو انتفاخه بسبب عيب مصنعي، بعد تأكيد الفحص الفني أن السبب عيب تصنيع وليس ضررًا خارجيًا.</li>
+                  <li>التآكل المبكر غير الطبيعي فقط عندما تنص عليه شروط الشركة المصنّعة للموديل المشترى، وبنسبة الاحتساب التي تحددها الشركة أو موزعها المعتمد.</li>
+                  <li>قد يكون التعويض استبدالًا مجانيًا أو استبدالًا بنسبة الاحتساب (Pro-rated) بحسب عمق النقشة المتبقي وشروط الشركة، ولا يعني الضمان دائمًا إطارًا جديدًا مجانًا.</li>
+                </ul>
+              </div>
+
+              <div class="crisp-card rounded-3xl bg-hankook-offwhite border border-slate-200 p-5 sm:p-6">
+                <h3 class="text-base sm:text-lg font-black text-hankook-black flex items-center gap-2 mb-3"><i class="fa-solid fa-file-invoice text-hankook-orange"></i> شروط الاستفادة من الضمان</h3>
+                <ul class="space-y-2 text-sm font-bold text-stone-700 leading-relaxed list-disc pr-5">
+                  <li>تقديم الفاتورة أو إثبات الشراء من الفرع، وبقاء الإطار برقم DOT واضحًا كما هو على الجدار الجانبي.</li>
+                  <li>التركيب والتوازن (البلانص) وضغط الهواء الصحيح حسب دليل السيارة أو ملصق باب السائق، مع التدوير الدوري للإطارات وفحص الميزانية (الألاينمنت) عند الحاجة.</li>
+                  <li>استخدام المقاس والحمل والسرعة المناسبة للسيارة، وإحضار الإطار للفحص الفني في الفرع قبل أي إصلاح أو استبدال.</li>
+                </ul>
+              </div>
+
+              <div class="crisp-card rounded-3xl bg-hankook-offwhite border border-slate-200 p-5 sm:p-6">
+                <h3 class="text-base sm:text-lg font-black text-hankook-black flex items-center gap-2 mb-3"><i class="fa-solid fa-triangle-exclamation text-hankook-orange"></i> الاستثناءات: ما لا يغطيه الضمان</h3>
+                <ul class="space-y-2 text-sm font-bold text-stone-700 leading-relaxed list-disc pr-5">
+                  <li>أضرار الطريق: الثقوب والجروح والصدمات بالأرصفة والحفر والأجسام الحادة، إلا إذا كان للإطار ضمان أضرار طريق خاص موثّق من الشركة.</li>
+                  <li>سوء الاستخدام: القيادة بضغط منخفض أو زائد، التحميل الزائد، السرعة الزائدة، السباقات، القيادة على أرض وعرة، أو الاستمرار في القيادة بعد البنشر.</li>
+                  <li>الحوادث والحريق والتعديل والإصلاح غير الصحيح، وتلف الميزانية أو الفرامل أو التعليق، والتآكل الطبيعي والاستهلاك العادي مع الاستخدام.</li>
+                </ul>
+              </div>
+
+              <div class="crisp-card rounded-3xl bg-hankook-offwhite border border-slate-200 p-5 sm:p-6">
+                <h3 class="text-base sm:text-lg font-black text-hankook-black flex items-center gap-2 mb-3"><i class="fa-brands fa-whatsapp text-hankook-orange"></i> خطوات تقديم طلب الضمان</h3>
+                <ol class="space-y-2 text-sm font-bold text-stone-700 leading-relaxed list-decimal pr-5">
+                  <li>راسلنا عبر واتساب أو زر الفرع وأرسل صورة الفاتورة وصورة الإطار ورقم DOT والمقاس.</li>
+                  <li>أحضر السيارة والإطار إلى الفرع للفحص الفني وتحديد سبب التلف.</li>
+                  <li>يُرفع الطلب إلى الشركة أو الموزع المعتمد، ولا يُعتمد الاستبدال أو التعويض إلا بعد الفحص وموافقة الشركة أو الموزع.</li>
+                </ol>
+                <a href="https://wa.me/966551446580?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B7%D9%84%D8%A8%20%D8%B6%D9%85%D8%A7%D9%86%20%D8%A5%D8%B7%D8%A7%D8%B1" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-black mt-4">
+                  <i class="fa-brands fa-whatsapp text-lg"></i>
+                  <span>طلب ضمان عبر واتساب</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="crisp-card rounded-3xl bg-hankook-black text-white p-5 sm:p-6 mt-5 sm:mt-6">
+              <h3 class="text-base sm:text-lg font-black flex items-center gap-2 mb-2"><i class="fa-solid fa-scale-balanced text-hankook-orange"></i> ملاحظة مهمة</h3>
+              <p class="text-sm font-bold text-white/80 leading-relaxed">تختلف مدد الضمان ونسب التعويض وضمان التآكل وضمان أضرار الطريق من شركة إلى أخرى ومن موديل إلى آخر ومن سوق إلى آخر. لذلك نعرض أدناه الملخص الموثّق من المصدر الرسمي لكل شركة، ويبقى القرار النهائي بعد الفحص الفني وموافقة الشركة أو موزعها المعتمد في السعودية. أبقِ الفاتورة ورقم DOT، وحافظ على ضغط الهواء والتدوير والميزانية، فهي أهم شروط قبول أي طلب ضمان.</p>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-black text-hankook-black text-center mt-10 mb-2">شروط الضمان لكل شركة</h3>
+            <p class="text-sm font-bold text-stone-600 text-center max-w-3xl mx-auto leading-relaxed mb-6">تشمل القائمة جميع الماركات المعروضة في قسم «ماركاتنا العالمية». لكل شركة ملخص موثّق ورابط رسمي، وما لم يُذكر له رابط رسمي خاص فهو مشمول بالسياسة العامة الموحدة أعلاه بعد الفحص وموافقة الموزع المعتمد.</p>
+            <div id="warrantyGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
        FOOTER & BRANCH LOCATION
        ===================================================================== -->
   <footer id="location" class="bg-gradient-to-b from-white to-slate-100 text-hankook-black border-t-4 border-hankook-orange pt-14 pb-10">
@@ -1198,6 +1284,7 @@
 
       <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500 font-semibold">
         <span>© 2026 شركة مجال الذهبية التجارية — جميع الحقوق محفوظة.</span>
+        <a href="#warranty" class="font-black text-hankook-orange hover:underline">سياسة وشروط الضمان</a>
         <span>عروض آخر العام سارية حتى 15 يناير 2027</span>
       </div>
     </div>
@@ -1734,12 +1821,14 @@
     const sectionHints = {
       calc: ["اضغط لفتح نموذج التسعيرة عبر واتساب", "اضغط للإخفاء"],
       branches: ["اضغط لعرض الفروع الستة وفتح موقع أي فرع", "اضغط للإخفاء"],
+      warranty: ["اضغط لعرض سياسة الضمان وشروط كل شركة", "اضغط للإخفاء"],
     };
     function toggleSection(key, forceOpen) {
       const panel = document.getElementById(key + "Panel");
       const btn = document.getElementById(key + "ToggleBtn");
       const hint = document.getElementById(key + "ToggleHint");
-      const section = document.getElementById(key === "calc" ? "calculator" : "branches");
+      const sectionId = key === "calc" ? "calculator" : key;
+      const section = document.getElementById(sectionId);
       if (!panel || !btn) return;
       const isOpen = panel.classList.contains("open");
       const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !isOpen;
@@ -1752,6 +1841,7 @@
     if (window.matchMedia("(max-width: 639px)").matches) {
       toggleSection("calc", false);
       toggleSection("branches", false);
+      toggleSection("warranty", false);
     }
     // Nav/hero links to these sections should reveal them on mobile
     document.querySelectorAll('a[href="#calculator"]').forEach(link => {
@@ -1760,6 +1850,73 @@
     document.querySelectorAll('a[href="#branches"]').forEach(link => {
       link.addEventListener("click", () => { if (window.matchMedia("(max-width: 639px)").matches) toggleSection("branches", true); });
     });
+    document.querySelectorAll('a[href="#warranty"]').forEach(link => {
+      link.addEventListener("click", () => { if (window.matchMedia("(max-width: 639px)").matches) toggleSection("warranty", true); });
+    });
+    if (window.location.hash === "#warranty" && window.matchMedia("(max-width: 639px)").matches) {
+      toggleSection("warranty", true);
+    }
+
+    // Warranty summaries verified from each manufacturer's official warranty pages.
+    // Terms vary by market and model; the manufacturer/distributor decision after inspection is final.
+    const warrantySummaries = {
+      "Hankook": { text: "ضمان محدود ضد عيوب الصنعة والخامات طوال العمر القابل للاستخدام للنقشة، مع ضمان تآكل (كيلومترات) لبعض الموديلات الاستبدالية حسب كتيب الضمان المعتمد في السوق.", url: "https://www.hankooktire.com/us/en/help-support/warranty/suretire-plan.html", label: "صفحة ضمان هنكوك الرسمية" },
+      "Michelin": { text: "ضمان محدود ضد عيوب الصنعة والخامات لعمر النقشة الأصلي القابل للاستخدام أو 6 سنوات من الشراء أيهما أسبق، مع ضمان تآكل يختلف حسب الموديل.", url: "https://www.michelinman.com/auto/assistance/warranty", label: "صفحة ضمان ميشلان الرسمية" },
+      "Bridgestone": { text: "ضمانات رسمية ضد عيوب الصنعة والخامات، وتختلف المدة ونسبة التعويض وضمان التآكل حسب الموديل والسوق؛ يُرجع إلى كتيب الضمان الرسمي للموديل المشترى.", url: "https://tires.bridgestone.com/en-us/support/automotive/tire-warranties", label: "صفحة ضمان بريدجستون الرسمية" },
+      "Pirelli": { text: "ضمان المستهلك الرسمي ضد عيوب الصنعة والخامات لإطارات الاستبدال والمعدات الأصلية، مع استثناءات لأضرار الطريق وشكاوى القيادة حسب كتيب الضمان.", url: "https://www.pirelli.com/tires/en-us/car/tire-use-guide-warranty/tire-warranty", label: "صفحة ضمان بيريللي الرسمية" },
+      "Continental": { text: "ضمان محدود لعيوب الصنعة والخامات حتى 72 شهرًا من الشراء حسب خطة Total Confidence، واستبدال مجاني في أول 12 شهرًا ضمن الشروط، مع ضمان تآكل لبعض الموديلات.", url: "https://continentaltire.com/warranty", label: "صفحة ضمان كونتيننتال الرسمية" },
+      "Dunlop": { text: "ضمان ضد عيوب الخامات والصنعة لعمر النقشة القابل للاستخدام ضمن مدة الضمان المعلنة رسميًا، مع استبدال مجاني في بداية الاستخدام ثم تعويض بنسبة النقشة المتبقية حسب الشروط.", url: "https://www.dunloptires.com/contact-us/warranty", label: "صفحة ضمان دنلوب الرسمية" },
+      "Yokohama": { text: "ضمان محدود لعيوب الصنعة والخامات لعمر النقشة الأصلي القابل للاستخدام أو 60 شهرًا من الشراء أيهما أسبق بإثبات الشراء، ثم تعويض بنسبة النقشة المتبقية، مع ضمان تآكل لبعض الموديلات.", url: "https://www.yokohamatire.com/owners-circle/warranty", label: "صفحة ضمان يوكوهاما الرسمية" },
+      "Goodyear": { text: "ضمان استبدال محدود ضد عيوب الصنعة والخامات، باستبدال مجاني أو بنسبة الاحتساب حسب مدة الاستخدام والنقشة المتبقية وشروط السوق والموديل.", url: "https://www.goodyear.com/en-us/support/tire-warranty/auto-light-truck", label: "صفحة ضمان جوديير الرسمية" },
+      "Nexen": { text: "ضمان Total Coverage ضد عيوب الصنعة والخامات، مع ضمان تآكل وضمان أضرار طريق لبعض الموديلات حسب التسجيل وشروط الشركة في السوق.", url: "https://www.nexentireusa.com/warranty/", label: "صفحة ضمان نيكسن الرسمية" },
+      "Kumho": { text: "ضمان ضد عيوب الخامات والصنعة حتى استهلاك النقشة القابلة للاستخدام أو 6 سنوات من تاريخ التصنيع لإطارات الركاب، بتعويض بنسبة النقشة المتبقية حسب الشروط.", url: "https://www.kumhotire.com/en/svc/warranty/general/index.do", label: "صفحة نظام ضمان كومهو الرسمية" },
+      "Roadstone": { text: "علامة من مجموعة نيكسن، ويُطبق عليها ضمان نيكسن الرسمي ضد عيوب الصنعة والخامات وضمان التآكل لبعض الموديلات حسب كتيب السوق.", url: "https://www.nexentireusa.com/warranty/", label: "صفحة ضمان نيكسن الرسمية" },
+      "Toyo": { text: "ضمان محدود على كل منتج ضد عيوب الصنعة والخامات، مع ضمان تآكل لبعض الموديلات؛ التفاصيل الكاملة في كتيب الضمان الرسمي الخاص بالموديل.", url: "https://www.toyotires.com/customer-care/warranty-information/", label: "صفحة ضمان تويو الرسمية" },
+      "Falken": { text: "ضمان ضد عيوب الخامات والصنعة لعمر النقشة الأصلي القابل للاستخدام ضمن 6 سنوات من تاريخ التصنيع، باستبدال مجاني في بداية النقشة ثم تعويض بنسبة المتبقي، مع ضمان تآكل لبعض الموديلات.", url: "https://www.falkentire.com/contact-us/warranty", label: "صفحة ضمان فالكن الرسمية" },
+      "BFGoodrich": { text: "ضمان محدود ضد عيوب الصنعة والخامات لمدة 5 سنوات من الشراء أو حتى حد التآكل القانوني أيهما أسبق في منطقة الشرق الأوسط وشمال أفريقيا، بتعويض بنسبة النقشة المستهلكة.", url: "https://mena.bfgoodrich.com/warranty", label: "صفحة ضمان بي إف جودريتش الرسمية" },
+      "Cooper": { text: "ضمان محدود قياسي ضد عيوب الصنعة والخامات بإثبات الشراء، باستبدال مجاني في أول 2/32 بوصة من التآكل ثم بنسبة الاحتساب، مع التزام المشتري الأصلي بالصيانة والتدوير.", url: "https://www.coopertire.com/en_US/support/tire-warranty/cooper-standard-warranty.html", label: "صفحة الضمان القياسي لكوبر الرسمية" },
+      "Maxxis": { text: "ضمان محدود ضد عيوب الخامات والصنعة بشرط الشراء والتركيب من وكيل معتمد وتقديم إيصال الشراء وسجلات التدوير، باستبدال أو تعويض بنسبة النقشة المتبقية حسب الشروط.", url: "https://www.maxxis.com/us/warranty/automotive-warranty/", label: "صفحة ضمان ماكسس الرسمية" },
+      "Vredestein": { text: "برنامج ضمان رسمي يشمل تغطية عيوب الصنعة والخامات وضمان تآكل وبرنامج استبدال لأضرار الطريق لبعض الموديلات، للمشتري الأصلي من وكيل معتمد ضمن شروط السوق.", url: "https://www.vredestein.com/support/warranty/", label: "صفحة ضمان فريدستين الرسمية" },
+      "Apollo": { text: "ضمان محدود رسمي، ولإطارات الشاحنات والحافلات ضمان 7 سنوات على الهيكل (Casing) حسب السوق، وتختلف تغطية إطارات الركاب حسب الموديل وكتيب الضمان المعتمد.", url: "https://www.apollotyres.com/en-us/support/warranty/", label: "صفحة ضمان أبولو الرسمية" },
+      "MRF": { text: "سياسة ضمان رسمية محدودة بعيوب الصنعة والخامات، ويقرر الفني المعتمد ما إذا كان العيب مصنعيًا أم ناتجًا عن استعمال أو ضرر خارجي.", url: "https://www.mrftyres.com/warranty-policy", label: "سياسة ضمان MRF الرسمية" },
+      "Zeetex": { text: "ضمان ضد عيوب الصنعة والخامات: استبدال مجاني في أول 2/32 بوصة أو 12 شهرًا من الشراء أيهما أسبق، ثم تعويض بنسبة النقشة المتبقية حتى 60 شهرًا، مع ضمان تآكل لبعض الموديلات.", url: "https://usa.zeetex.com/passenger-tire-warranty", label: "صفحة ضمان زيتيكس الرسمية" },
+      "Sailun": { text: "ضمان ضد عيوب الصنعة والخامات لمدة 60 شهرًا من الشراء، باستبدال مجاني في أول 25% من عمر النقشة أو 12 شهرًا أيهما أسبق ثم بنسبة الاحتساب، مع حماية تآكل لبعض الموديلات.", url: "https://sailun.tires/limited-warranty/", label: "صفحة الضمان المحدود لسيلون الرسمية" },
+      "Goodride": { text: "خطة ضمان عالمية لمدة 5 سنوات من تاريخ التصنيع لجميع مقاسات إطارات جودرايد حسب إعلان الشركة الرسمي، وتُستكمل التفاصيل من موزع الشركة المعتمد.", url: "https://www.goodridetire.com/index.php/about/info/105", label: "إعلان ضمان جودرايد الرسمي" },
+      "Westlake": { text: "علامة من مجموعة ZC Rubber، وتخضع لخطة الضمان العالمية للشركة لمدة 5 سنوات من تاريخ التصنيع حسب إعلان الشركة الرسمي.", url: "https://www.goodridetire.com/index.php/about/info/105", label: "إعلان ضمان ZC Rubber الرسمي" },
+      "Double Coin": { text: "ضمان مصنّع محدود يصل إلى 7 سنوات حسب الموديل، ضد عيوب الصنعة والخامات خلال العمر القابل للاستخدام للنقشة حسب كتيب الضمان.", url: "https://www.doublecointires.com/support/warranty/", label: "صفحة ضمان دبل كوين الرسمية" },
+      "Aeolus": { text: "ضمان محدود ضد عيوب الصنعة والخامات، ولإطارات الركاب مدة معلنة رسميًا حسب كتيب الضمان، مع ضمان هيكل لإطارات الشاحنات حسب السوق.", url: "https://aeolustires.co/wp-content/uploads/2016/01/Aeolus-Warranty-PCR.pdf", label: "كتيب ضمان إيولوس الرسمي" },
+      "Triangle": { text: "ضمان محدود ضد عيوب الصنعة والخامات خلال العمر القابل للاستخدام للنقشة لإطارات الشاحنات والطرق الوعرة، وتختلف مدد إطارات الركاب حسب السوق والموديل.", url: "https://triangletireus.com/wp-content/uploads/2017/06/Triangle_TBR_limited_warranty.pdf", label: "كتيب ضمان تراينجل الرسمي" },
+      "Linglong": { text: "للشركة صفحة ضمان رسمية وكتيبات ضمان حسب فئة الإطار والسوق، وتُطبق شروط الكتيب المعتمد للموديل بعد الفحص وموافقة الموزع.", url: "https://na.linglongtire.com/en/warranty/list-385.html", label: "صفحة ضمان لينغلونغ الرسمية" },
+      "Sumitomo": { text: "ضمان رسمي ضد عيوب الصنعة والخامات لعمر النقشة الأصلي القابل للاستخدام، مع ضمان تآكل لبعض الموديلات حسب كتيب الضمان.", url: "https://www.tirerack.com/images/pdf/warranty/SUM1.pdf", label: "كتيب ضمان سوميتومو" },
+      "Nankang": { text: "ضمان قياسي محدود ضد عيوب الخامات والصنعة، مع ضمان تآكل محدود لبعض الموديلات حسب شروط السوق والموزع المعتمد.", url: "https://nankangusa.com/warranty/standard-limited-warranty/", label: "صفحة الضمان القياسي لنانكانغ الرسمية" },
+      "Wanli": { text: "ضمان محدود ضد عيوب الصنعة والخامات لمدة 60 شهرًا من الشراء حسب كتيب الضمان الكندي الرسمي، وتُعتمد المدة النهائية من موزع الشركة في السوق.", url: "https://kamstire.com/wp-content/uploads/2024/06/wanli.pdf", label: "كتيب ضمان وانلي المحدود" },
+      "Double Star": { text: "ضمان ضد عيوب الخامات والصنعة مع إصلاح أو استبدال المنتج المعيب حسب سياسة الشركة، وتُحدد المدة من موزع الشركة المعتمد في السوق.", url: "https://doublestarusa.com/warranty-returns", label: "صفحة الضمان والإرجاع الرسمية" }
+    };
+
+    function renderWarranty() {
+      const grid = document.getElementById("warrantyGrid");
+      if (!grid || grid.children.length) return;
+      const genericText = "مشمول بالسياسة العامة الموحدة أعلاه: ضمان عيوب التصنيع والخامات بعد الفحص الفني وموافقة الشركة أو الموزع المعتمد، مع إحضار الفاتورة ورقم DOT والالتزام بالتركيب والتوازن وضغط الهواء والتدوير الصحيح. لم يُنشر لهذه العلامة ملخص خاص موثّق من مصدر رسمي متاح حاليًا، فلا تُحتسب أي مدة خاصة لها.";
+      grid.innerHTML = globalBrands.map((b) => {
+        const w = warrantySummaries[b.en];
+        const mono = (b.en.replace(/[^A-Za-z]/g, '').slice(0, 2) || 'MJ').toUpperCase();
+        const logo = b.logo ? `<img src="${b.logo}" alt="شعار ${b.en}" loading="lazy" onerror="this.outerHTML='<span class=\\'brand-mono\\'>${mono}</span>'">` : `<span class="brand-mono">${mono}</span>`;
+        const source = w ? `<a href="${w.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-hankook-orange font-black text-xs sm:text-sm hover:underline mt-3"><i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>${w.label}</a>` : `<span class="inline-flex items-center gap-1.5 text-stone-500 font-bold text-xs mt-3"><i class="fa-solid fa-circle-info text-hankook-orange"></i>يُطبق الضمان العام الموحد</span>`;
+        return `
+        <article class="crisp-card rounded-3xl bg-white border border-slate-200 p-4 sm:p-5 flex flex-col">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="brand-logo shrink-0" aria-hidden="true">${logo}</span>
+            <div class="min-w-0">
+              <h4 class="font-black text-hankook-black leading-tight" dir="ltr">${b.en}</h4>
+              <p class="text-xs font-bold text-hankook-orange">${b.ar}</p>
+            </div>
+          </div>
+          <p class="text-[13px] sm:text-sm font-bold text-stone-700 leading-relaxed flex-1">${w ? w.text : genericText}</p>
+          ${source}
+        </article>`;
+      }).join("");
+    }
+    renderWarranty();
   </script>
 </body>
 </html>
