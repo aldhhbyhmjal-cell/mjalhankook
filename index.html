@@ -202,6 +202,20 @@
       text-transform: uppercase;
     }
     .brand-card-featured .brand-logo { border-color: rgba(232,93,4,.45); background: #FFF7ED; }
+    /* Payment & fleet platform logos */
+    .pay-logo {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px;
+      padding: 6px 10px; min-height: 42px; box-shadow: 0 1px 3px rgba(32,34,38,0.06);
+    }
+    .pay-logo img { display: block; width: auto; height: 26px; max-width: 118px; object-fit: contain; }
+    .pay-logo-wide img { max-width: 150px; }
+    .fleet-logo {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px;
+      padding: 8px 14px; min-height: 52px; box-shadow: 0 1px 3px rgba(32,34,38,0.06);
+    }
+    .fleet-logo img { display: block; width: auto; height: 34px; max-width: 210px; object-fit: contain; }
     input:focus-visible, select:focus-visible, a:focus-visible, button:focus-visible {
       outline: 2px solid rgba(232, 93, 4, 0.55);
       outline-offset: 2px;
@@ -764,13 +778,17 @@
           </div>
           <div class="min-w-0">
             <h3 class="font-black text-base text-hankook-black mb-1">خدمات التقسيط والدفع</h3>
-            <p class="text-xs sm:text-sm font-semibold text-stone-600 leading-relaxed mb-2.5">قسّط مشترياتك أو ادفع بسهولة عبر:</p>
+            <p class="text-xs sm:text-sm font-semibold text-stone-600 leading-relaxed mb-2.5">خدمة التقسيط عبر منصة قسيمة بلس — وقسّط مشترياتك أو ادفع بسهولة عبر:</p>
+            <div class="flex flex-wrap items-center gap-1.5 mb-3">
+              <span class="pay-logo pay-logo-wide" title="خدمة التقسيط عبر منصة قسيمة بلس"><img src="logos/platforms/qasima-plus.svg" alt="قسيمة بلس" loading="lazy" /></span>
+              <span class="text-xs sm:text-sm font-black text-hankook-black">خدمة التقسيط عبر منصة قسيمة بلس</span>
+            </div>
             <div class="flex flex-wrap gap-1.5">
-              <span class="bg-hankook-orange/10 text-hankook-orange border border-hankook-orange/40 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-black">تابي</span>
-              <span class="bg-hankook-orange/10 text-hankook-orange border border-hankook-orange/40 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-black">تمارا</span>
-              <span class="bg-hankook-black text-white px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-black">مدفوع</span>
-              <span class="bg-hankook-black text-white px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-black">ام اس باي</span>
-              <span class="bg-hankook-black text-white px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-black">امكان</span>
+              <span class="pay-logo" title="تابي"><img src="logos/platforms/tabby.png" alt="تابي Tabby" loading="lazy" /></span>
+              <span class="pay-logo" title="تمارا"><img src="logos/platforms/tamara.png" alt="تمارا Tamara" loading="lazy" /></span>
+              <span class="pay-logo" title="مدفوع"><img src="logos/platforms/madfu.svg" alt="مدفوع Madfu" loading="lazy" /></span>
+              <span class="pay-logo" title="إم إس باي"><img src="logos/platforms/mispay.png" alt="إم إس باي MIS Pay" loading="lazy" /></span>
+              <span class="pay-logo" title="إمكان"><img src="logos/platforms/emkan.svg" alt="إمكان Emkan" loading="lazy" /></span>
             </div>
           </div>
         </div>
@@ -799,9 +817,8 @@
           </div>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-2.5">
-          <span class="bg-white border border-slate-300 px-4 py-2 rounded-xl text-xs sm:text-sm font-black shadow-crisp-sm">قسيمة بلس</span>
-          <span class="bg-white border border-slate-300 px-4 py-2 rounded-xl text-xs sm:text-sm font-black shadow-crisp-sm">بيترو اب (PetroApp)</span>
-          <span class="bg-white border border-slate-300 px-4 py-2 rounded-xl text-xs sm:text-sm font-black shadow-crisp-sm">كفرات بلس</span>
+          <span class="fleet-logo" title="بيترو اب PetroApp"><img src="logos/platforms/petroapp.png" alt="بيترو اب PetroApp" loading="lazy" /></span>
+          <span class="fleet-logo" title="كفرات بلس"><img src="logos/platforms/kafarat-plus.png" alt="كفرات بلس Kafarat Plus" loading="lazy" /></span>
         </div>
       </div>
     </div>
