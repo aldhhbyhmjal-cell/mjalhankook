@@ -216,6 +216,38 @@
       padding: 8px 14px; min-height: 52px; box-shadow: 0 1px 3px rgba(32,34,38,0.06);
     }
     .fleet-logo img { display: block; width: auto; height: 34px; max-width: 210px; object-fit: contain; }
+    /* Mobile-only collapsible service cards (closed by default on phones) */
+    .mobile-toggle-btn { display: none; }
+    .mobile-collapse { display: contents; }
+    @media (max-width: 639px) {
+      .mobile-toggle-btn {
+        display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px;
+        text-align: right; cursor: pointer; background: transparent; border: 0; padding: 0;
+        font: inherit; color: inherit; -webkit-tap-highlight-color: transparent;
+      }
+      .mobile-toggle-btn .offers-chevron { flex-shrink: 0; }
+      .mobile-collapse {
+        display: grid; grid-template-rows: 0fr;
+        transition: grid-template-rows 0.4s ease;
+      }
+      .mobile-collapse.open { grid-template-rows: 1fr; }
+      .mobile-collapse > div { overflow: hidden; min-height: 0; }
+      .svc-open .offers-chevron { transform: rotate(180deg); }
+      /* Shorter hero + section spacing on phones only */
+      #home { padding-top: 1.25rem !important; padding-bottom: 1.75rem !important; }
+      #home .grid { gap: 1.25rem !important; }
+      #home h1 { margin-bottom: 0.5rem !important; }
+      #home p { margin-bottom: 0.75rem !important; }
+      #year-end-offers, #brands, #calculator, #services, #google-reviews, #branches { padding-top: 2.25rem !important; padding-bottom: 2.25rem !important; }
+      #services .max-w-3xl { margin-bottom: 1.25rem !important; }
+      #services .grid { gap: 0.75rem !important; }
+    }
+    @supports not (grid-template-rows: 1fr) {
+      @media (max-width: 639px) {
+        .mobile-collapse > div { display: none; }
+        .mobile-collapse.open > div { display: block; }
+      }
+    }
     input:focus-visible, select:focus-visible, a:focus-visible, button:focus-visible {
       outline: 2px solid rgba(232, 93, 4, 0.55);
       outline-offset: 2px;
@@ -772,12 +804,21 @@
         </div>
 
         <!-- Service 12: Installment & Payment -->
-        <div class="crisp-card rounded-2xl p-5 flex items-start gap-4">
+        <div id="svcInstallmentCard" class="crisp-card rounded-2xl p-4 sm:p-5 flex items-start gap-3 sm:gap-4">
           <div class="w-12 h-12 rounded-xl bg-hankook-black text-hankook-orange border border-slate-200 flex items-center justify-center shrink-0 text-xl">
             <i class="fa-solid fa-credit-card"></i>
           </div>
-          <div class="min-w-0">
-            <h3 class="font-black text-base text-hankook-black mb-1">خدمات التقسيط والدفع</h3>
+          <div class="min-w-0 flex-1">
+            <button type="button" id="svcInstallmentBtn" class="mobile-toggle-btn" onclick="toggleSvc('svcInstallment')" aria-expanded="false" aria-controls="svcInstallmentPanel">
+              <span class="min-w-0">
+                <span class="block font-black text-base text-hankook-black">خدمات التقسيط والدفع</span>
+                <span id="svcInstallmentHint" class="block text-[11px] font-extrabold text-hankook-orange mt-0.5">اضغط لعرض منصات التقسيط</span>
+              </span>
+              <span class="offers-chevron w-9 h-9 rounded-full border border-slate-300 bg-hankook-offwhite text-hankook-black flex items-center justify-center text-sm"><i class="fa-solid fa-chevron-down"></i></span>
+            </button>
+            <h3 class="font-black text-base text-hankook-black mb-1 hidden sm:block">خدمات التقسيط والدفع</h3>
+            <div id="svcInstallmentPanel" class="mobile-collapse" aria-hidden="false">
+              <div>
             <p class="text-xs sm:text-sm font-semibold text-stone-600 leading-relaxed mb-2.5">خدمة التقسيط عبر منصة قسيمة بلس — وقسّط مشترياتك أو ادفع بسهولة عبر:</p>
             <div class="flex flex-wrap items-center gap-1.5 mb-3">
               <span class="pay-logo pay-logo-wide" title="خدمة التقسيط عبر منصة قسيمة بلس"><img src="logos/platforms/qasima-plus.svg" alt="قسيمة بلس" loading="lazy" /></span>
@@ -790,35 +831,62 @@
               <span class="pay-logo" title="إم إس باي"><img src="logos/platforms/mispay.png" alt="إم إس باي MIS Pay" loading="lazy" /></span>
               <span class="pay-logo" title="إمكان"><img src="logos/platforms/emkan.svg" alt="إمكان Emkan" loading="lazy" /></span>
             </div>
+              </div>
+            </div>
           </div>
         </div>
 
         <!-- Service 13: Mobile Puncture Service -->
-        <div class="crisp-card rounded-2xl p-5 flex items-start gap-4">
+        <div id="svcMobileCard" class="crisp-card rounded-2xl p-4 sm:p-5 flex items-start gap-3 sm:gap-4">
           <div class="w-12 h-12 rounded-xl bg-hankook-orange text-white border border-slate-200 flex items-center justify-center shrink-0 text-xl">
             <i class="fa-solid fa-truck-pickup"></i>
           </div>
-          <div>
-            <h3 class="font-black text-base text-hankook-black mb-1">خدمة بنشر متنقل</h3>
-            <p class="text-xs sm:text-sm font-semibold text-stone-600 leading-relaxed">نصلك أينما كنت داخل الخفجي لإصلاح البنشر وتغيير الإطارات في موقعك على مدار 24 ساعة.</p>
+          <div class="min-w-0 flex-1">
+            <button type="button" id="svcMobileBtn" class="mobile-toggle-btn" onclick="toggleSvc('svcMobile')" aria-expanded="false" aria-controls="svcMobilePanel">
+              <span class="min-w-0">
+                <span class="block font-black text-base text-hankook-black">خدمة بنشر متنقل</span>
+                <span id="svcMobileHint" class="block text-[11px] font-extrabold text-hankook-orange mt-0.5">اضغط لعرض التفاصيل</span>
+              </span>
+              <span class="offers-chevron w-9 h-9 rounded-full border border-slate-300 bg-hankook-offwhite text-hankook-black flex items-center justify-center text-sm"><i class="fa-solid fa-chevron-down"></i></span>
+            </button>
+            <h3 class="font-black text-base text-hankook-black mb-1 hidden sm:block">خدمة بنشر متنقل</h3>
+            <div id="svcMobilePanel" class="mobile-collapse" aria-hidden="false">
+              <div>
+                <p class="text-xs sm:text-sm font-semibold text-stone-600 leading-relaxed">نصلك أينما كنت داخل الخفجي لإصلاح البنشر وتغيير الإطارات في موقعك على مدار 24 ساعة.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- Fleet Platforms Banner -->
-      <div class="mt-8 bg-white border border-slate-200 rounded-2xl p-5 shadow-crisp flex flex-col md:flex-row items-center justify-between gap-4">
-        <div class="flex items-center gap-3 text-center md:text-right">
-          <div class="w-11 h-11 rounded-xl bg-hankook-orange/15 text-hankook-orange border border-slate-200 flex items-center justify-center text-xl shrink-0">
-            <i class="fa-solid fa-building-shield"></i>
-          </div>
-          <div>
-            <h3 class="font-black text-base text-hankook-black">منصات الأساطيل والشركات المعتمدة</h3>
-            <p class="text-xs font-bold text-stone-600">نستقبل عقود الشركات والمحافظ الإلكترونية لخدمات الإطارات والزيوت</p>
+      <div id="svcFleetCard" class="mt-4 sm:mt-8 bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-crisp">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4">
+          <div class="flex items-center gap-3 text-center md:text-right w-full md:w-auto">
+            <div class="w-11 h-11 rounded-xl bg-hankook-orange/15 text-hankook-orange border border-slate-200 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-building-shield"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <button type="button" id="svcFleetBtn" class="mobile-toggle-btn" onclick="toggleSvc('svcFleet')" aria-expanded="false" aria-controls="svcFleetPanel">
+                <span class="min-w-0">
+                  <span class="block font-black text-base text-hankook-black">منصات الأساطيل والشركات المعتمدة</span>
+                  <span id="svcFleetHint" class="block text-[11px] font-extrabold text-hankook-orange mt-0.5">اضغط لعرض منصات الأساطيل</span>
+                </span>
+                <span class="offers-chevron w-9 h-9 rounded-full border border-slate-300 bg-hankook-offwhite text-hankook-black flex items-center justify-center text-sm"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <h3 class="font-black text-base text-hankook-black hidden sm:block">منصات الأساطيل والشركات المعتمدة</h3>
+              <p class="text-xs font-bold text-stone-600 hidden sm:block">نستقبل عقود الشركات والمحافظ الإلكترونية لخدمات الإطارات والزيوت</p>
+            </div>
           </div>
         </div>
-        <div class="flex flex-wrap items-center justify-center gap-2.5">
-          <span class="fleet-logo" title="بيترو اب PetroApp"><img src="logos/platforms/petroapp.png" alt="بيترو اب PetroApp" loading="lazy" /></span>
-          <span class="fleet-logo" title="كفرات بلس"><img src="logos/platforms/kafarat-plus.png" alt="كفرات بلس Kafarat Plus" loading="lazy" /></span>
+        <div id="svcFleetPanel" class="mobile-collapse" aria-hidden="false">
+          <div>
+            <p class="text-xs font-bold text-stone-600 text-center mt-3 sm:hidden">نستقبل عقود الشركات والمحافظ الإلكترونية لخدمات الإطارات والزيوت</p>
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mt-3 sm:mt-3">
+              <span class="fleet-logo" title="بيترو اب PetroApp"><img src="logos/platforms/petroapp.png" alt="بيترو اب PetroApp" loading="lazy" /></span>
+              <span class="fleet-logo" title="كفرات بلس"><img src="logos/platforms/kafarat-plus.png" alt="كفرات بلس Kafarat Plus" loading="lazy" /></span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1630,6 +1698,32 @@
     document.querySelectorAll('a[href="#brands"]').forEach(link => {
       link.addEventListener("click", () => toggleBrands(true));
     });
+
+    // Mobile-only collapsible service cards (installment / mobile puncture / fleet)
+    // Desktop (>=640px) always shows content via CSS `display: contents`; this only toggles the mobile panel.
+    const svcHints = {
+      svcInstallment: ["اضغط لعرض منصات التقسيط", "اضغط للإخفاء"],
+      svcMobile: ["اضغط لعرض التفاصيل", "اضغط للإخفاء"],
+      svcFleet: ["اضغط لعرض منصات الأساطيل", "اضغط للإخفاء"],
+    };
+    function toggleSvc(key, forceOpen) {
+      const panel = document.getElementById(key + "Panel");
+      const btn = document.getElementById(key + "Btn");
+      const hint = document.getElementById(key + "Hint");
+      const card = document.getElementById(key + "Card");
+      if (!panel || !btn) return;
+      const isOpen = panel.classList.contains("open");
+      const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !isOpen;
+      panel.classList.toggle("open", shouldOpen);
+      panel.setAttribute("aria-hidden", shouldOpen ? "false" : "true");
+      btn.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+      if (card) card.classList.toggle("svc-open", shouldOpen);
+      if (hint && svcHints[key]) hint.textContent = shouldOpen ? svcHints[key][1] : svcHints[key][0];
+    }
+    // On phones start collapsed; if the visitor arrived via a #services link, keep them closed until tapped.
+    if (window.matchMedia("(max-width: 639px)").matches) {
+      ["svcInstallment", "svcMobile", "svcFleet"].forEach((k) => toggleSvc(k, false));
+    }
   </script>
 </body>
 </html>
